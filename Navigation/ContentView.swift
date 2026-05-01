@@ -17,7 +17,7 @@ struct ContentView: View {
         NavigationStack(path: $path) {
             VStack {
                 //more code to come
-                Button("Arata view"){
+                Button("Enter view"){
                     if path.isEmpty {
                     numarNiveleTrecute = []
                     }
@@ -66,7 +66,7 @@ struct ContentView: View {
                     }
                     HStack {
                         
-                        Button("ACASA!") {
+                        Button("Home") {
                             path = NavigationPath()
                             numarNiveleTrecute = []
                         }.buttonStyle(.glassProminent)
@@ -83,12 +83,12 @@ struct ContentView: View {
                             }
                            
                         }
-                    Text("suntem la nivelul \(selection)")
+                    Text("We're at level \(selection)")
                     
                 }
                 
                 
-                Text("Suntem in view-ul cu numarul \(selection)")
+                
                    
             }
             .navigationTitle("Navigation Test")
