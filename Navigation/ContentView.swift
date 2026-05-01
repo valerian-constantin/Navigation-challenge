@@ -8,56 +8,96 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var path = [Int]()
+    @State private var path = NavigationPath()
+    @State private var numarNiveleTrecute = [Int]()
+
     
     var body: some View {
+        
         NavigationStack(path: $path) {
             VStack {
                 //more code to come
-                Button("Arata sheet 1"){
-                    path = [1]
-                }
-                Button("Arata sheet 2"){
-                    path = [2]
-                }
-            }.navigationDestination(for: Int.self) { selection in
-                Text("You selected NUMBER \(selection)")
+                Button("Arata view"){
+                    if path.isEmpty {
+                    numarNiveleTrecute = []
+                    }
+                    
+                    numarNiveleTrecute.append(1)
+                    path.append(1)
+                    
+                    
+                    
+                }.frame(width: .infinity)
                 
-                Button("Mai adanc cu unu!"){
+                    .padding(40)
+                    .background(.blue)
+                    .foregroundStyle(.white)
+                    .clipShape(RoundedRectangle(cornerRadius: 23))
+            }.navigationDestination(for: Int.self) { selection in
+                
+                
+                
+                Button("GO DEEPER!"){
                     //code
                     path.append(selection+1)
-                }
-                if !path.isEmpty {
-                    HStack {
-                        Button("INAPOI!") {
-                            path.removeLast()
+                    numarNiveleTrecute.append(selection)
+                    
+                }.buttonStyle(.borderedProminent).frame(width: 186, height: 150)
+                if numarNiveleTrecute.count != -1 {
+                    
+                    Text("Active levels").font(.system(size: 26)).fontWeight(.bold)
+                    ScrollView {
+                        LazyVStack {
+                            if numarNiveleTrecute.isEmpty {
+                                Text("Level 1")
+                            } else {
+                                ForEach(0..<numarNiveleTrecute.count, id: \.self) { element in
+                                    Text("Level \(element+1)")
+                                        .foregroundStyle(element+1 == selection ? .blue : .secondary)
+                                }
+                            }
+                            
+                            
+                            
                         }
-                        Button("ACASA!") {
-                            path = []
-                        }
+                        
+                        
+                        
                     }
+                    HStack {
+                        
+                        Button("ACASA!") {
+                            path = NavigationPath()
+                            numarNiveleTrecute = []
+                        }.buttonStyle(.glassProminent)
+                        
+                    }.navigationBarBackButtonHidden(true)
+                        .toolbar{
+                            ToolbarItem(placement: .topBarLeading) {
+                                Button {
+                                    path.removeLast()
+                                    numarNiveleTrecute.removeLast()
+                                } label: {
+                                    Label("Back", systemImage: "chevron.left")
+                                }
+                            }
+                           
+                        }
+                    Text("suntem la nivelul \(selection)")
                     
                 }
                 
                 
                 Text("Suntem in view-ul cu numarul \(selection)")
-                List {
-                    Section("Traseul tău (Stack History)") {
-                        // Iiterația corectă: folosim indicii pentru a evita erorile de identificare
-                        ForEach(0..<path.count, id: \.self) { index in
-                            Text("Nivel \(index): Valoare \(path[index])")
-                                .font(.caption)
-                                
-                                .foregroundColor(path[index] == selection ? .blue : .secondary)
-                        }
-                    }
-                }
-                .frame(height: 400) // Îi dăm o înălțime fixă ca să nu ocupe tot ecranul
+                   
             }
+            .navigationTitle("Navigation Test")
             
             
             
-        }}
+            
+        }
+    }
 }
 
 #Preview {
